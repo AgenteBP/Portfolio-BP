@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink, Github, Navigation, Play } from "lucide-react";
+import { ExternalLink, Github, Lock, Navigation, Play } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -54,6 +54,36 @@ const projects = [
       { label: "Backend", url: "https://github.com/AgenteBP/ApiWeather-BackEnd.git" }
     ],
     status: "BETA",
+  },
+  {
+    title: "Mantenimiento de transformadores en Edesal SA",
+    description: "A full-stack web application developed to manage technical maintenance for power transformers across San Luis. The system automates the tracking of inspections, cleanings, and replacements, featuring a notification engine for upcoming deadlines. It generates detailed compliance reports and performance metrics, with a mobile-first design that enables utility workers to log tasks remotely from the field.",
+    image: "/images/edesal_splash_small.png",
+    tags: ["HTML", "CSS", "Bootstrap", "Javascript", "Java 8", "SQL Oracle"],
+    // liveUrl: "#",
+    githubUrls: [],
+    isPrivate: true,
+    status: "LIVE",
+  },
+  {
+    title: "Sistema de almacen en Edesal SA",
+    description: "A full-stack enterprise solution designed to track technical materials and streamline warehouse operations. The system manages real-time stock levels, internal material requests, and inter-warehouse transfers. I implemented a role-based access control (RBAC) architecture to ensure data integrity across different departments and storage facilities, optimizing the logistics workflow for utility maintenance teams.",
+    image: "/images/edesal_splash_small.png",
+    tags: ["HTML", "CSS", "Bootstrap", "Javascript", "Java 8", "SQL Oracle"],
+    // liveUrl: "#",
+    githubUrls: [],
+    isPrivate: true,
+    status: "LIVE",
+  },
+  {
+    title: "Sistema de gestion de proveedores en Edesal SA",
+    description: "Collaborated on the full-stack development of a B2B platform for vendor administration and oversight. I led the backend architecture using Spring Boot, implementing a robust security layer with Spring Security and JSON Web Tokens (JWT) for secure session and role management. On the frontend, I contributed to building dynamic and responsive user interfaces with React and Tailwind CSS, backed by efficient data persistence in MySQL.",
+    image: "/images/edesal_splash_small.png",
+    tags: ["React", "Tailwind CSS", "Java 21", "Spring Boot", "MySQL", "JWT", "Spring Security"],
+    // liveUrl: "#",
+    githubUrls: [],
+    isPrivate: true,
+    status: "LIVE",
   },
 ];
 
@@ -127,12 +157,14 @@ function ProjectCard({
                 </Tooltip>
               ))}
             </TooltipProvider>
-            <a
-              href={project.liveUrl}
-              className="p-2 rounded-lg border border-border/50 bg-card/80 backdrop-blur-sm text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors"
-            >
-              <ExternalLink className="h-4 w-4" />
-            </a>
+            {project.liveUrl && !project.isPrivate && (
+              <a
+                href={project.liveUrl}
+                className="p-2 rounded-lg border border-border/50 bg-card/80 backdrop-blur-sm text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors"
+              >
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </div>
 
@@ -159,14 +191,25 @@ function ProjectCard({
           </div>
 
           {/* Launch Button */}
-          <a
-            href={project.liveUrl}
-            className="group/btn relative flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-primary/50 bg-primary/5 text-primary font-mono text-sm tracking-wider transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_20px_rgba(0,212,255,0.4)]"
-          >
-            <Play className="h-4 w-4" />
-            LAUNCH
-            <div className="absolute inset-0 rounded-xl border border-primary opacity-0 group-hover/btn:opacity-100 animate-pulse" />
-          </a>
+          {project.isPrivate ? (
+            <div
+              className="group/btn relative flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-muted/30 bg-muted/5 text-muted-foreground font-mono text-sm tracking-wider cursor-default"
+            >
+              <Lock className="h-4 w-4" />
+              PROJECT PRIVATE
+            </div>
+          ) : (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/btn relative flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-primary/50 bg-primary/5 text-primary font-mono text-sm tracking-wider transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_20px_rgba(0,212,255,0.4)]"
+            >
+              <Play className="h-4 w-4" />
+              LAUNCH
+              <div className="absolute inset-0 rounded-xl border border-primary opacity-0 group-hover/btn:opacity-100 animate-pulse" />
+            </a>
+          )}
         </div>
 
         {/* Bottom Accent Line */}
@@ -215,22 +258,7 @@ export function Projects() {
           ))}
         </div>
 
-        {/* View All Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-12 text-center"
-        >
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-border bg-secondary/50 text-foreground font-mono text-sm tracking-wider transition-all duration-300 hover:border-primary/50 hover:text-primary"
-          >
-            VIEW ALL PROJECTS
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        </motion.div>
+
       </div>
     </section>
   );
